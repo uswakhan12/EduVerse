@@ -1,0 +1,28 @@
+# Maven build output
+/target/
+
+# Eclipse files
+.classpath
+.project
+.settings/
+
+# IntelliJ IDEA files
+*.iml
+*.iws
+.idea/
+
+# VS Code settings
+.vscode/
+
+# MacOS files
+.DS_Store
+
+# Log files
+*.log
+
+# Temporary files
+*~
+*.tmp
+
+# Generated files
+generated-sources/
