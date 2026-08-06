@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.mycompany.eduverse.controller.InstructorDashboardController"
+            stylesheets="@styles.css" prefWidth="1000" prefHeight="650">
+
+    <left>
+        <VBox styleClass="sidebar">
+            <Label text="EduVerse" styleClass="sidebar-title"/>
+            <Label text="INSTRUCTOR PORTAL" styleClass="sidebar-subtitle"/>
+            <Button text="Dashboard" styleClass="nav-button, nav-button-active" maxWidth="Infinity"/>
+            <Button text="My Courses" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Create Course" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Upload Content" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Manage Quizzes" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Students" styleClass="nav-button" maxWidth="Infinity"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Logout" styleClass="logout-button" maxWidth="Infinity" onAction="#handleLogout"/>
+            <Region prefHeight="15"/>
+        </VBox>
+    </left>
+
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="15">
+            <VBox>
+                <Label text="Instructor Dashboard" styleClass="topbar-title"/>
+                <Label text="Manage your courses and track student progress" styleClass="topbar-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="+ New Course" styleClass="primary-button"/>
+            <Label fx:id="userBadge" text="Instructor" styleClass="welcome-badge"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox styleClass="content-area" spacing="25">
+
+                <HBox spacing="20">
+                    <VBox styleClass="stat-card, stat-card-accent-blue">
+                        <Label fx:id="totalCourses" text="0" styleClass="stat-card-value"/>
+                        <Label text="Courses Created" styleClass="stat-card-label"/>
+                    </VBox>
+                    <VBox styleClass="stat-card, stat-card-accent-green">
+                        <Label fx:id="totalStudents" text="0" styleClass="stat-card-value"/>
+                        <Label text="Total Students" styleClass="stat-card-label"/>
+                    </VBox>
+                    <VBox styleClass="stat-card, stat-card-accent-orange">
+                        <Label fx:id="totalContent" text="0" styleClass="stat-card-value"/>
+                        <Label text="Content Uploaded" styleClass="stat-card-label"/>
+                    </VBox>
+                    <VBox styleClass="stat-card, stat-card-accent-purple">
+                        <Label fx:id="avgRating" text="0.0" styleClass="stat-card-value"/>
+                        <Label text="Avg. Course Rating" styleClass="stat-card-label"/>
+                    </VBox>
+                </HBox>
+
+                <VBox styleClass="panel" spacing="10">
+                    <Label text="My Courses" styleClass="section-title"/>
+                    <TableView fx:id="coursesTable" prefHeight="280">
+                        <columns>
+                            <TableColumn fx:id="colTitle" text="Course Title" prefWidth="260"/>
+                            <TableColumn fx:id="colStudentsEnrolled" text="Students" prefWidth="120"/>
+                            <TableColumn fx:id="colContentCount" text="Content Items" prefWidth="140"/>
+                            <TableColumn fx:id="colStatus" text="Status" prefWidth="120"/>
+                            <TableColumn fx:id="colAction" text="" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

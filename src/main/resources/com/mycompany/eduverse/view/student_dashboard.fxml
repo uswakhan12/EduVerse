@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.mycompany.eduverse.controller.StudentDashboardController"
+            stylesheets="@styles.css" prefWidth="1000" prefHeight="650">
+
+    <left>
+        <VBox styleClass="sidebar">
+            <Label text="EduVerse" styleClass="sidebar-title"/>
+            <Label text="STUDENT PORTAL" styleClass="sidebar-subtitle"/>
+            <Button text="Dashboard" styleClass="nav-button, nav-button-active" maxWidth="Infinity"/>
+            <Button text="My Courses" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Browse Courses" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Quizzes" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Downloads" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Certificates" styleClass="nav-button" maxWidth="Infinity"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Logout" styleClass="logout-button" maxWidth="Infinity" onAction="#handleLogout"/>
+            <Region prefHeight="15"/>
+        </VBox>
+    </left>
+
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="15">
+            <VBox>
+                <Label text="Welcome back!" styleClass="topbar-title"/>
+                <Label text="Here's what's happening with your learning today" styleClass="topbar-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userBadge" text="Student" styleClass="welcome-badge"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox styleClass="content-area" spacing="25">
+
+                <HBox spacing="20">
+                    <VBox styleClass="stat-card, stat-card-accent-blue">
+                        <Label fx:id="enrolledCount" text="0" styleClass="stat-card-value"/>
+                        <Label text="Enrolled Courses" styleClass="stat-card-label"/>
+                    </VBox>
+                    <VBox styleClass="stat-card, stat-card-accent-green">
+                        <Label fx:id="completedCount" text="0" styleClass="stat-card-value"/>
+                        <Label text="Completed" styleClass="stat-card-label"/>
+                    </VBox>
+                    <VBox styleClass="stat-card, stat-card-accent-orange">
+                        <Label fx:id="avgProgress" text="0%" styleClass="stat-card-value"/>
+                        <Label text="Avg. Progress" styleClass="stat-card-label"/>
+                    </VBox>
+                    <VBox styleClass="stat-card, stat-card-accent-purple">
+                        <Label fx:id="avgQuizScore" text="0%" styleClass="stat-card-value"/>
+                        <Label text="Avg. Quiz Score" styleClass="stat-card-label"/>
+                    </VBox>
+                </HBox>
+
+                <VBox styleClass="panel" spacing="10">
+                    <Label text="My Courses" styleClass="section-title"/>
+                    <TableView fx:id="coursesTable" prefHeight="280">
+                        <columns>
+                            <TableColumn fx:id="colCourseTitle" text="Course" prefWidth="280"/>
+                            <TableColumn fx:id="colInstructor" text="Instructor" prefWidth="180"/>
+                            <TableColumn fx:id="colProgress" text="Progress" prefWidth="150"/>
+                            <TableColumn fx:id="colAction" text="" prefWidth="120"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

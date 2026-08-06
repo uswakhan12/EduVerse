@@ -1,6 +1,9 @@
 # Maven build output
 /target/
 
+# Maven wrapper
+.mvn/
+
 # Eclipse files
 .classpath
 .project
@@ -14,7 +17,7 @@
 # VS Code settings
 .vscode/
 
-# MacOS files
+# macOS files
 .DS_Store
 
 # Log files
@@ -24,5 +27,17 @@
 *~
 *.tmp
 
-# Generated files
-generated-sources/
+# Compiled class files
+*.class
+
+# Generated sources
+/generated-sources/
+
+# Package files
+*.jar
+*.war
+*.ear
+
+# Backup and patch files
+*.orig
+*.rej

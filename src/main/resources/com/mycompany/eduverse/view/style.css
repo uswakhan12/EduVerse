@@ -1,0 +1,179 @@
+.root {
+    -fx-font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    -fx-background-color: #F4F6F9;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+    -fx-background-color: #1E2A38;
+    -fx-padding: 20 0 0 0;
+    -fx-pref-width: 220;
+}
+
+.sidebar-title {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 30 25;
+}
+
+.sidebar-subtitle {
+    -fx-text-fill: #8FA3B8;
+    -fx-font-size: 12px;
+    -fx-padding: 0 0 20 25;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #C7D2DD;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 0 12 25;
+    -fx-pref-width: 220;
+    -fx-cursor: hand;
+    -fx-background-radius: 0;
+}
+
+.nav-button:hover {
+    -fx-background-color: #2A3B4F;
+    -fx-text-fill: white;
+}
+
+.nav-button-active {
+    -fx-background-color: #2E5AAC;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.logout-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #E57373;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 0 12 25;
+    -fx-pref-width: 220;
+    -fx-cursor: hand;
+}
+
+.logout-button:hover {
+    -fx-background-color: #3A2020;
+}
+
+/* ---------- Top Bar ---------- */
+.topbar {
+    -fx-background-color: white;
+    -fx-padding: 18 30 18 30;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 1);
+}
+
+.topbar-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E2A38;
+}
+
+.topbar-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #8A96A3;
+}
+
+.welcome-badge {
+    -fx-background-color: #E9F0FB;
+    -fx-text-fill: #2E5AAC;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16 8 16;
+    -fx-background-radius: 20;
+}
+
+/* ---------- Content Cards ---------- */
+.content-area {
+    -fx-background-color: #F4F6F9;
+    -fx-padding: 25;
+}
+
+.stat-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 8, 0, 0, 2);
+    -fx-min-width: 200;
+    -fx-pref-width: 220;
+}
+
+.stat-card-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E2A38;
+}
+
+.stat-card-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #8A96A3;
+}
+
+.stat-card-accent-blue { -fx-border-color: transparent transparent transparent #2E5AAC; -fx-border-width: 0 0 0 4; }
+.stat-card-accent-green { -fx-border-color: transparent transparent transparent #3FAE6A; -fx-border-width: 0 0 0 4; }
+.stat-card-accent-orange { -fx-border-color: transparent transparent transparent #E8A23D; -fx-border-width: 0 0 0 4; }
+.stat-card-accent-purple { -fx-border-color: transparent transparent transparent #8B5CF6; -fx-border-width: 0 0 0 4; }
+
+.section-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E2A38;
+    -fx-padding: 10 0 10 0;
+}
+
+.panel {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 8, 0, 0, 2);
+}
+
+/* ---------- Buttons ---------- */
+.primary-button {
+    -fx-background-color: #2E5AAC;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.primary-button:hover { -fx-background-color: #24488A; }
+
+.secondary-button {
+    -fx-background-color: #EDEFF2;
+    -fx-text-fill: #1E2A38;
+    -fx-font-size: 13px;
+    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.secondary-button:hover { -fx-background-color: #DEE2E7; }
+
+/* ---------- Table ---------- */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.table-view .column-header-background {
+    -fx-background-color: #F4F6F9;
+    -fx-background-radius: 8 8 0 0;
+}
+.table-view .column-header {
+    -fx-background-color: transparent;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #6B7684;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #F0F1F3 transparent;
+}
+.table-row-cell:selected {
+    -fx-background-color: #E9F0FB;
+}

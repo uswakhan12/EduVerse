@@ -1,18 +1,19 @@
 package com.mycompany.eduverse;
 
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 public class EduVerse extends Application {
     @Override
-    public void start(Stage stage) {
-        Label label = new Label("JavaFX is working!");
-        StackPane root = new StackPane(label);
-        Scene scene = new Scene(root, 400, 200);
-        stage.setTitle("EduVerse Test");
+    public void start(Stage stage) throws Exception {
+        // Seed test user BEFORE the FXML/controller loads
+        new com.mycompany.eduverse.auth.AuthService().register("Test User", "test@test.com", "1234", "STUDENT");
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/mycompany/eduverse/view/login.fxml"));
+        Scene scene = new Scene(loader.load());
+        stage.setTitle("EduVerse");
         stage.setScene(scene);
         stage.show();
     }

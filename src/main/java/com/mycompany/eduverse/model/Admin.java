@@ -1,13 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.eduverse.model;
 
-/**
- *
- * @author uswa
- */
-public class Admin {
-    
+
+
+public class Admin extends User {
+    public Admin(String userId, String name, String email, String passwordHash) {
+        super(userId, name, email, passwordHash);
+    }
+    @Override
+    public String getRole() { return "ADMIN"; }
 }

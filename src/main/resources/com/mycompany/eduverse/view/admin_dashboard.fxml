@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.mycompany.eduverse.controller.AdminDashboardController"
+            stylesheets="@styles.css" prefWidth="1050" prefHeight="650">
+
+    <left>
+        <VBox styleClass="sidebar">
+            <Label text="EduVerse" styleClass="sidebar-title"/>
+            <Label text="ADMIN PORTAL" styleClass="sidebar-subtitle"/>
+            <Button text="Dashboard" styleClass="nav-button, nav-button-active" maxWidth="Infinity"/>
+            <Button text="Manage Users" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Manage Courses" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Analytics" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="System Logs" styleClass="nav-button" maxWidth="Infinity"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Logout" styleClass="logout-button" maxWidth="Infinity" onAction="#handleLogout"/>
+            <Region prefHeight="15"/>
+        </VBox>
+    </left>
+
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="15">
+            <VBox>
+                <Label text="Admin Dashboard" styleClass="topbar-title"/>
+                <Label text="Platform-wide overview and management" styleClass="topbar-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userBadge" text="Admin" styleClass="welcome-badge"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox styleClass="content-area" spacing="25">
+
+                <HBox spacing="20">
+                    <VBox styleClass="stat-card, stat-card-accent-blue">
+                        <Label fx:id="totalUsers" text="0" styleClass="stat-card-value"/>
+                        <Label text="Total Users" styleClass="stat-card-label"/>
+                    </VBox>
+                    <VBox styleClass="stat-card, stat-card-accent-green">
+                        <Label fx:id="totalStudents" text="0" styleClass="stat-card-value"/>
+                        <Label text="Students" styleClass="stat-card-label"/>
+                    </VBox>
+                    <VBox styleClass="stat-card, stat-card-accent-orange">
+                        <Label fx:id="totalInstructors" text="0" styleClass="stat-card-value"/>
+                        <Label text="Instructors" styleClass="stat-card-label"/>
+                    </VBox>
+                    <VBox styleClass="stat-card, stat-card-accent-purple">
+                        <Label fx:id="totalCourses" text="0" styleClass="stat-card-value"/>
+                        <Label text="Active Courses" styleClass="stat-card-label"/>
+                    </VBox>
+                </HBox>
+
+                <VBox styleClass="panel" spacing="10">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="All Users" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <TextField fx:id="searchField" promptText="Search users..." prefWidth="220"/>
+                    </HBox>
+                    <TableView fx:id="usersTable" prefHeight="320">
+                        <columns>
+                            <TableColumn fx:id="colName" text="Name" prefWidth="200"/>
+                            <TableColumn fx:id="colEmail" text="Email" prefWidth="240"/>
+                            <TableColumn fx:id="colRole" text="Role" prefWidth="140"/>
+                            <TableColumn fx:id="colAction" text="Actions" prefWidth="160"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
