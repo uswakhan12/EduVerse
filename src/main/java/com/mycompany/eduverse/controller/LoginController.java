@@ -50,9 +50,12 @@ public class LoginController {
         stage.setScene(new Scene(root));
         stage.setTitle("EduVerse");
     }
-
-    @FXML
-    private void goToRegister(ActionEvent event) {
-        // TODO: build register.fxml next
-    }
+@FXML
+private void goToRegister(ActionEvent event) throws Exception {
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/mycompany/eduverse/view/register.fxml"));
+    Parent root = loader.load();
+    Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+    stage.setScene(new Scene(root));
+    stage.setTitle("EduVerse - Register");
 }
+    }
