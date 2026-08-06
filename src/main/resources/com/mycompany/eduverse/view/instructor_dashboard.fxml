@@ -13,7 +13,7 @@
             <Label text="INSTRUCTOR PORTAL" styleClass="sidebar-subtitle"/>
             <Button text="Dashboard" styleClass="nav-button, nav-button-active" maxWidth="Infinity"/>
             <Button text="My Courses" styleClass="nav-button" maxWidth="Infinity"/>
-            <Button text="Create Course" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Create Course" styleClass="nav-button" maxWidth="Infinity" onAction="#handleNewCourse"/>
             <Button text="Upload Content" styleClass="nav-button" maxWidth="Infinity"/>
             <Button text="Manage Quizzes" styleClass="nav-button" maxWidth="Infinity"/>
             <Button text="Students" styleClass="nav-button" maxWidth="Infinity"/>
@@ -30,7 +30,7 @@
                 <Label text="Manage your courses and track student progress" styleClass="topbar-subtitle"/>
             </VBox>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button text="+ New Course" styleClass="primary-button"/>
+            <Button fx:id="btnNewCourse" text="+ New Course" styleClass="primary-button" onAction="#handleNewCourse"/>
             <Label fx:id="userBadge" text="Instructor" styleClass="welcome-badge"/>
         </HBox>
     </top>
