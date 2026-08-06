@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.mycompany.eduverse.controller.AdminOverviewController">
+    <VBox styleClass="content-area" spacing="25">
+        <HBox spacing="20">
+            <VBox styleClass="stat-card, stat-card-accent-blue">
+                <Label fx:id="totalUsers" text="0" styleClass="stat-card-value"/>
+                <Label text="Total Users" styleClass="stat-card-label"/>
+            </VBox>
+            <VBox styleClass="stat-card, stat-card-accent-green">
+                <Label fx:id="totalStudents" text="0" styleClass="stat-card-value"/>
+                <Label text="Students" styleClass="stat-card-label"/>
+            </VBox>
+            <VBox styleClass="stat-card, stat-card-accent-orange">
+                <Label fx:id="totalInstructors" text="0" styleClass="stat-card-value"/>
+                <Label text="Instructors" styleClass="stat-card-label"/>
+            </VBox>
+            <VBox styleClass="stat-card, stat-card-accent-purple">
+                <Label fx:id="suspendedCount" text="0" styleClass="stat-card-value"/>
+                <Label text="Suspended Accounts" styleClass="stat-card-label"/>
+            </VBox>
+        </HBox>
+
+        <VBox styleClass="panel" spacing="10">
+            <Label text="Recent Activity" styleClass="section-title"/>
+            <ListView fx:id="recentActivityList" prefHeight="260"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

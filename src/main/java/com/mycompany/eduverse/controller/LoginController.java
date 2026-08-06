@@ -2,6 +2,7 @@ package com.mycompany.eduverse.controller;
 
 import com.mycompany.eduverse.auth.AuthService;
 import com.mycompany.eduverse.model.*;
+import com.mycompany.eduverse.storage.LogManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -16,17 +17,24 @@ public class LoginController {
     @FXML private Label statusLabel;
 
     private final AuthService authService = new AuthService();
+    private final LogManager logManager = new LogManager();
 
     @FXML
     private void handleLogin(ActionEvent event) throws Exception {
-        String email = emailField.getText();
+        String email = emailField.getText().trim();
         String password = passwordField.getText();
 
         User user = authService.login(email, password);
         if (user == null) {
-            statusLabel.setText("Invalid email or password.");
+            if (authService.isSuspended(email)) {
+                statusLabel.setText("This account has been suspended. Contact an administrator.");
+            } else {
+                statusLabel.setText("Invalid email or password.");
+            }
             return;
         }
+
+        logManager.log("LOGIN", user.getEmail(), user.getRole() + " logged in");
 
         String fxmlPath;
         if (user instanceof Admin) {
@@ -40,7 +48,6 @@ public class LoginController {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
         Parent root = loader.load();
 
-        // Pass the logged-in user into the dashboard controller
         Object controller = loader.getController();
         if (controller instanceof AdminDashboardController c) c.setUser(user);
         else if (controller instanceof InstructorDashboardController c) c.setUser(user);
@@ -50,12 +57,13 @@ public class LoginController {
         stage.setScene(new Scene(root));
         stage.setTitle("EduVerse");
     }
-@FXML
-private void goToRegister(ActionEvent event) throws Exception {
-    FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/mycompany/eduverse/view/register.fxml"));
-    Parent root = loader.load();
-    Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
-    stage.setScene(new Scene(root));
-    stage.setTitle("EduVerse - Register");
-}
+
+    @FXML
+    private void goToRegister(ActionEvent event) throws Exception {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/mycompany/eduverse/view/register.fxml"));
+        Parent root = loader.load();
+        Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+        stage.setScene(new Scene(root));
+        stage.setTitle("EduVerse - Register");
     }
+}

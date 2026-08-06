@@ -65,6 +65,7 @@ public class RegisterController {
             statusLabel.setText("An account with this email already exists.");
             return;
         }
+        new com.mycompany.eduverse.storage.LogManager().log("REGISTER", email, "New " + role + " account created");
 
         goToLogin(event);
     }

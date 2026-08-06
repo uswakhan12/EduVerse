@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+
+<VBox styleClass="content-area" spacing="20" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.mycompany.eduverse.controller.AdminAnalyticsController">
+
+    <Label text="Platform Analytics" styleClass="section-title"/>
+
+    <HBox spacing="20">
+        <VBox styleClass="panel" HBox.hgrow="ALWAYS">
+            <Label text="Users by Role" styleClass="section-title"/>
+            <BarChart fx:id="roleBarChart" legendVisible="false" prefHeight="320">
+                <xAxis><CategoryAxis/></xAxis>
+                <yAxis><NumberAxis/></yAxis>
+            </BarChart>
+        </VBox>
+
+        <VBox styleClass="panel" HBox.hgrow="ALWAYS">
+            <Label text="Account Status" styleClass="section-title"/>
+            <PieChart fx:id="statusPieChart" prefHeight="320" legendVisible="true"/>
+        </VBox>
+    </HBox>
+</VBox>

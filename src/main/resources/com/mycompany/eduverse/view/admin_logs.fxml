@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox styleClass="content-area" spacing="15" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.mycompany.eduverse.controller.AdminLogsController">
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="System Logs" styleClass="section-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Refresh" onAction="#refresh" styleClass="secondary-button"/>
+    </HBox>
+
+    <VBox styleClass="panel">
+        <TableView fx:id="logsTable" prefHeight="460">
+            <columns>
+                <TableColumn fx:id="colTimestamp" text="Timestamp" prefWidth="160"/>
+                <TableColumn fx:id="colAction" text="Action" prefWidth="150"/>
+                <TableColumn fx:id="colActor" text="Actor" prefWidth="220"/>
+                <TableColumn fx:id="colDetails" text="Details" prefWidth="260"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

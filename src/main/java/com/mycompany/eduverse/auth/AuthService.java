@@ -51,13 +51,23 @@ public class AuthService {
         return true;
     }
 
-    public User login(String email, String password) {
-        String hashed = hashPassword(password);
-        for (User u : cachedUsers) {
-            if (u.getEmail().equalsIgnoreCase(email) && u.getPasswordHash().equals(hashed)) {
-                return u;
-            }
+   public User login(String email, String password) {
+    String hashed = hashPassword(password);
+    for (User u : cachedUsers) {
+        if (u.getEmail().equalsIgnoreCase(email) && u.getPasswordHash().equals(hashed)) {
+            if (!u.isActive()) return null; // block suspended accounts
+            return u;
         }
-        return null; // invalid credentials
     }
+    return null;
+}
+
+public boolean isSuspended(String email) {
+    for (User u : cachedUsers) {
+        if (u.getEmail().equalsIgnoreCase(email)) {
+            return !u.isActive();
+        }
+    }
+    return false;
+}
 }

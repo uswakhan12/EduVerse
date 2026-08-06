@@ -1,0 +1,8 @@
+2026-08-06 13:41:16|LOGIN|admin@gmail.com|ADMIN logged in
+2026-08-06 13:41:47|SUSPEND_USER|admin@gmail.com|Target: uswa@gmail.com
+2026-08-06 13:41:59|DELETE_USER|admin@gmail.com|Deleted: uswa@gmail.com
+2026-08-06 13:42:46|LOGIN|admin@gmail.com|ADMIN logged in
+2026-08-06 13:43:38|LOGIN|admin@gmail.com|ADMIN logged in
+2026-08-06 13:44:04|REGISTER|uswa@gmail.com|New STUDENT account created
+2026-08-06 13:44:13|LOGIN|uswa@gmail.com|STUDENT logged in
+2026-08-06 13:44:27|LOGIN|admin@gmail.com|ADMIN logged in
