@@ -1,1 +1,6 @@
-8c88b4e2-bd98-4a83-af84-6da73fbb7984,Test User,test@test.com,03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4,STUDENT
+S1001,Uswa Khan,uswa@gmail.com,5adb0a890415ff505ea4916bbe4620be198ba9c401406bc69cedc1eef7065428,STUDENT
+S1002,Moazzam Ali,moazzam@gmail.com,9fc5a3f8ff1ab0f0670ca75f09fab905da059a186a233f3f3f8ee6723a1403ed,STUDENT
+S1003,Waqas Ahmad,waqas@gmail.com,c337afaf5db979dcfbff80262ecd8c08bcf975c5aa5cddbfefdcde629560d13b,STUDENT
+I2001,Dr. Fahad Satti,fahad@gmail.com,648c5e122a82fc77988447556f3094ef788abe09f5b2d3d2eaf41e8ec2e43044,INSTRUCTOR
+I2002,Dr Faisal Shafait,faisal@gmail.com,c51707414cc5e1ba781c296cc8ae1ff94de9b217d1e4336099bf044a286c86a2,INSTRUCTOR
+A3001,Admin User,admin@gmail.com,240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9,ADMIN
