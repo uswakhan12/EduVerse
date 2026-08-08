@@ -14,7 +14,7 @@
             <Button text="Dashboard" styleClass="nav-button, nav-button-active" maxWidth="Infinity"/>
             <Button text="My Courses" styleClass="nav-button" maxWidth="Infinity"/>
             <Button text="Create Course" styleClass="nav-button" maxWidth="Infinity" onAction="#handleNewCourse"/>
-            <Button text="Upload Content" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Upload Content" styleClass="nav-button" maxWidth="Infinity" onAction="#handleUploadContent"/>
             <Button text="Manage Quizzes" styleClass="nav-button" maxWidth="Infinity"/>
             <Button text="Students" styleClass="nav-button" maxWidth="Infinity"/>
             <Region VBox.vgrow="ALWAYS"/>

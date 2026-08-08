@@ -3,6 +3,9 @@ package com.mycompany.eduverse.controller;
 import com.mycompany.eduverse.model.Course;
 import com.mycompany.eduverse.model.Subject;
 import com.mycompany.eduverse.model.User;
+import com.mycompany.eduverse.model.LearningMaterial;
+import com.mycompany.eduverse.model.VideoLecture;
+import com.mycompany.eduverse.model.ReadingMaterial;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -119,6 +122,105 @@ public class InstructorDashboardController {
             refreshStats();
         });
     }
+
+    @FXML
+    private void handleUploadContent(ActionEvent event) {
+        if (courseList.isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("No Courses");
+            alert.setHeaderText(null);
+            alert.setContentText("You need to create a course first before uploading content.");
+            alert.showAndWait();
+            return;
+        }
+
+        Dialog<LearningMaterial> dialog = new Dialog<>();
+        dialog.setTitle("Upload Content");
+        dialog.setHeaderText("Add learning material to a course");
+
+        ButtonType uploadButtonType = new ButtonType("Upload", ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(uploadButtonType, ButtonType.CANCEL);
+
+        ComboBox<Course> courseBox = new ComboBox<>();
+        courseBox.getItems().addAll(courseList);
+        courseBox.setPromptText("Select Course");
+
+        ComboBox<String> typeBox = new ComboBox<>();
+        typeBox.getItems().addAll("Video Lecture", "Reading Material");
+        typeBox.setPromptText("Select Type");
+
+        TextField titleField = new TextField();
+        titleField.setPromptText("Material Title");
+        TextField descField = new TextField();
+        descField.setPromptText("Description");
+
+        TextField durationField = new TextField();
+        durationField.setPromptText("Duration (minutes)");
+        TextField pagesField = new TextField();
+        pagesField.setPromptText("Page Count");
+
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.setPadding(new Insets(20));
+        grid.add(new Label("Course:"), 0, 0);
+        grid.add(courseBox, 1, 0);
+        grid.add(new Label("Type:"), 0, 1);
+        grid.add(typeBox, 1, 1);
+        grid.add(new Label("Title:"), 0, 2);
+        grid.add(titleField, 1, 2);
+        grid.add(new Label("Description:"), 0, 3);
+        grid.add(descField, 1, 3);
+        grid.add(new Label("Duration (min):"), 0, 4);
+        grid.add(durationField, 1, 4);
+        grid.add(new Label("Pages:"), 0, 5);
+        grid.add(pagesField, 1, 5);
+
+        dialog.getDialogPane().setContent(grid);
+
+        dialog.setResultConverter(buttonType -> {
+            if (buttonType == uploadButtonType) {
+                Course selectedCourse = courseBox.getValue();
+                String type = typeBox.getValue();
+                if (selectedCourse == null || type == null) {
+                    return null;
+                }
+
+                String materialId = "M" + (selectedCourse.getMaterials().size() + 1) + "-" + selectedCourse.getCourseId();
+                LearningMaterial material;
+
+                if (type.equals("Video Lecture")) {
+                    int duration;
+                    try {
+                        duration = Integer.parseInt(durationField.getText());
+                    } catch (NumberFormatException ex) {
+                        duration = 10;
+                    }
+                    material = new VideoLecture(materialId, titleField.getText(), descField.getText(),
+                            "videos/placeholder.mp4", duration);
+                } else {
+                    int pages;
+                    try {
+                        pages = Integer.parseInt(pagesField.getText());
+                    } catch (NumberFormatException ex) {
+                        pages = 5;
+                    }
+                    material = new ReadingMaterial(materialId, titleField.getText(), descField.getText(),
+                            "docs/placeholder.pdf", pages);
+                }
+
+                selectedCourse.addMaterial(material);
+                return material;
+            }
+            return null;
+        });
+
+        dialog.showAndWait().ifPresent(newMaterial -> {
+            coursesTable.refresh();
+            refreshStats();
+        });
+    }
+
 
     @FXML
     private void handleLogout(ActionEvent event) throws Exception {
